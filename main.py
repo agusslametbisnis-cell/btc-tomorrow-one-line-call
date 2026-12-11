@@ -22,6 +22,9 @@ ENTRY = (
 def main() -> None:
     assert 1 <= len(ENTRY) <= 160, f"entry is {len(ENTRY)} chars"
     assert ENTRY.count(".") == 1, "entry must be a single sentence"
+    # Scorer validity: not only white space, single line.
+    assert ENTRY.strip(), "entry must not be only white space"
+    assert "\n" not in ENTRY, "entry must be a single line"
     out_dir = Path(os.environ.get("ENTRY_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
